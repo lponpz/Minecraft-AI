@@ -19,14 +19,15 @@ The mod registers an in-game screen on the apostrophe key. The screen displays t
 
 - Windows 10 or later for the eventual desktop app.
 - Java 21 JDK to build/run Minecraft 1.21.1 and the mod.
+- Gradle 8.10.2 or compatible; CI installs Gradle 8.10.2 automatically.
 - Minecraft Java Edition 1.21.1 and Fabric Loader.
 
 ## Build integration
 
-From `integration/`:
+From the repository root in PowerShell, with Java 21 installed:
 
 ```powershell
-./gradlew.bat build
+gradle :integration:build
 ```
 
 The jar is written to `integration/build/libs/`. Install Fabric Loader for Minecraft 1.21.1, then copy the built jar into that instance's `mods` folder. The installer is currently manual; the desktop auto-install flow is not implemented.
