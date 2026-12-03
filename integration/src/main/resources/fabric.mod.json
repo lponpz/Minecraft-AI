@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "lponpz_ai_bot",
+  "version": "${version}",
+  "name": "LPONPZ AI BOT",
+  "description": "A lightweight, permission-aware Minecraft companion foundation.",
+  "authors": ["lponpz"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.lponpz.aibot.LponpzAiBotClient"] },
+  "depends": {
+    "fabricloader": ">=0.16.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
