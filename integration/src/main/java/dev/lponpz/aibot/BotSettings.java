@@ -42,7 +42,7 @@ final class BotSettings {
     static synchronized int autoEatThreshold() {
         load();
         try {
-            return AutoEatPolicy.clampThreshold(Integer.parseInt(VALUES.getProperty("autoEat.threshold", " hunger " .trim())));
+            return AutoEatPolicy.clampThreshold(Integer.parseInt(VALUES.getProperty("autoEat.threshold", "14")));
         } catch (NumberFormatException ignored) {
             return 14;
         }
