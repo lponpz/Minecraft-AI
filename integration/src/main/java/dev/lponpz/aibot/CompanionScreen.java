@@ -16,15 +16,24 @@ public final class CompanionScreen extends Screen {
 
     @Override
     protected void init() {
-        int width = 240, left = (this.width - width) / 2, top = this.height / 2 - 12;
+        int width = 250, left = (this.width - width) / 2, top = this.height / 2 - 58;
         addDrawableChild(ButtonWidget.builder(autoEatLabel(), button -> toggleAutoEat())
                 .dimensions(left, top, width, 20).build());
         addDrawableChild(ButtonWidget.builder(thresholdLabel(), button -> changeThreshold())
-                .dimensions(left, top + 24, width, 20).build());
+                .dimensions(left, top + 23, width, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Find nearest dropped item"),
+                button -> message = NearbyScanner.findDroppedItems(client, ""))
+                .dimensions(left, top + 46, width, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Find nearest animal"),
+                button -> message = NearbyScanner.findAnimals(client))
+                .dimensions(left, top + 69, width, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal("Find nearest mob"),
+                button -> message = NearbyScanner.findMobs(client))
+                .dimensions(left, top + 92, width, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Save current position as Home"),
-                button -> saveCurrentPosition()).dimensions(left, top + 48, width, 20).build());
+                button -> saveCurrentPosition()).dimensions(left, top + 115, width, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Done"),
-                button -> close()).dimensions(left, top + 72, width, 20).build());
+                button -> close()).dimensions(left, top + 138, width, 20).build());
     }
 
     private Text autoEatLabel() {
@@ -82,11 +91,11 @@ public final class CompanionScreen extends Screen {
                 ? "Position: " + client.player.getBlockPos().toShortString()
                     + " | Dimension: " + client.world.getRegistryKey().getValue()
                 : "Not in a world";
-        context.drawCenteredTextWithShadow(textRenderer, status, center, height / 2 - 70, 0xC8D0D8);
-        context.drawCenteredTextWithShadow(textRenderer, homeSummary, center, height / 2 - 54, 0xA7D8B0);
+        context.drawCenteredTextWithShadow(textRenderer, status, center, height / 2 - 76, 0xC8D0D8);
+        context.drawCenteredTextWithShadow(textRenderer, homeSummary, center, height / 2 - 62, 0xA7D8B0);
         context.drawCenteredTextWithShadow(textRenderer, "Auto Eat: " + AutoEatController.status(),
-                center, height / 2 + 92, 0xFFFFFF);
-        context.drawCenteredTextWithShadow(textRenderer, message, center, height / 2 + 108, 0xFFFFFF);
+                center, height / 2 + 104, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(textRenderer, message, center, height / 2 + 119, 0xFFFFFF);
         super.render(context, mouseX, mouseY, delta);
     }
 
