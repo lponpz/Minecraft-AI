@@ -28,6 +28,9 @@ final class AutoEatController {
                 return;
             }
             restoreSlot(client);
+        } else if (client.player.isUsingItem()) {
+            status = "Waiting for current item use";
+            return;
         }
 
         int food = client.player.getHungerManager().getFoodLevel();
