@@ -1,13 +1,13 @@
-name: Build Fabric integration
+name: Build and test Fabric integration
 on:
   push:
-    branches: [main]
+    branches: [main, feature/**]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,6 +19,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.10.2'
+      - name: Run unit tests
+        run: gradle :integration:test
       - name: Build integration
         run: gradle :integration:build
       - uses: actions/upload-artifact@v4
