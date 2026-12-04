@@ -10,6 +10,7 @@ import org.lwjgl.glfw.GLFW;
 public final class LponpzAiBotClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        BotSettings.load();
         KeyBinding openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.lponpz_ai_bot.open_menu",
                 InputUtil.Type.KEYSYM,
@@ -20,6 +21,7 @@ public final class LponpzAiBotClient implements ClientModInitializer {
             while (openMenuKey.wasPressed()) {
                 if (client.player != null) client.setScreen(new CompanionScreen());
             }
+            AutoEatController.tick(client);
         });
     }
 }
